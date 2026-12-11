@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-ink text-fg antialiased;
+  font-feature-settings: "ss01", "cv11";
+}
+
+/* Subtle top glow, the only decorative background on the page */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 420px;
+  pointer-events: none;
+  background: radial-gradient(60% 100% at 50% 0%, rgba(139, 157, 255, 0.08), transparent 70%);
+  z-index: -1;
+}
+
+::selection {
+  background: rgba(139, 157, 255, 0.3);
+}
+
+:focus-visible {
+  outline: 2px solid #8b9dff;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-line bg-surface;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-fg text-ink hover:bg-white;
+  }
+  .btn-ghost {
+    @apply btn border border-line text-fg hover:bg-surface-hover;
+  }
+  .input {
+    @apply w-full rounded-lg border border-line bg-ink px-3 py-2 text-sm text-fg placeholder:text-fg-faint focus:border-brand focus:outline-none;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-medium text-fg-muted;
+  }
+  .eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-[0.08em] text-fg-faint;
+  }
+  .num {
+    @apply font-mono tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

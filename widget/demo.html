@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SiteWatch · badge embebible</title>
+  <style>
+    body { font: 15px/1.6 system-ui, sans-serif; max-width: 680px; margin: 48px auto; padding: 0 16px; color: #1b1f27; background: #fafbfc; }
+    code, pre { font-family: ui-monospace, monospace; font-size: 13px; }
+    pre { background: #0a0b0e; color: #e6e8ec; padding: 16px; border-radius: 10px; overflow-x: auto; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 16px 0 32px; }
+    .dark { background: #0a0b0e; padding: 16px; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Badge de uptime</h1>
+  <p>Pegá dos líneas en cualquier sitio (WordPress, HTML, Webflow…) y mostrá el uptime real de los últimos 30 días.</p>
+
+  <h2>Con la API local</h2>
+  <div class="row">
+    <span class="sitewatch-badge" data-site="1"></span>
+    <span class="sitewatch-badge" data-site="3" data-label="GitHub"></span>
+    <span class="sitewatch-badge" data-site="5" data-theme="light" data-label="WordPress.org"></span>
+  </div>
+
+  <h2>Modo demo (sin API)</h2>
+  <div class="row dark">
+    <span class="sitewatch-badge" data-site="2" data-demo="true"></span>
+    <span class="sitewatch-badge" data-site="4" data-demo="true" data-label="Estado"></span>
+  </div>
+
+  <h2>Código</h2>
+<pre>&lt;span class="sitewatch-badge" data-site="1"&gt;&lt;/span&gt;
+&lt;script src="https://code.jquery.com/jquery-3.7.1.min.js"&gt;&lt;/script&gt;
+&lt;script src="sitewatch-badge.js" data-api="https://tu-api.com"&gt;&lt;/script&gt;</pre>
+  <p>Opciones: <code>data-label</code>, <code>data-theme="light"</code>, <code>data-refresh="120"</code>, <code>data-demo="true"</code>. jQuery se carga solo si la página no lo tiene.</p>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="sitewatch-badge.js" data-api="http://localhost:5080"></script>
+</body>
+</html>

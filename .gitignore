@@ -1,0 +1,18 @@
+# .NET
+**/bin/
+**/obj/
+*.user
+.vs/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+web/public/sitewatch-badge.js
+*.tsbuildinfo
+
+# Env & local
+.env
+.env*.local
+.DS_Store
+coverage/

@@ -1,0 +1,66 @@
+# SiteWatch: docker compose up --build
+# Dashboard http://localhost:3000 · API/Swagger http://localhost:5080/swagger
+
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      MYSQL_DATABASE: sitewatch
+      MYSQL_USER: ${MYSQL_USER:-sitewatch}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-sitewatch}
+    command: ["--mysqlx=OFF"]
+    volumes:
+      - db-data:/var/lib/mysql
+    ports:
+      - "3307:3306" # host port 3307 avoids clashing with a local MySQL
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-root}"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  api:
+    build: ./api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__Default: Server=db;Port=3306;Database=sitewatch;User=${MYSQL_USER:-sitewatch};Password=${MYSQL_PASSWORD:-sitewatch};
+      Jwt__Key: ${JWT_KEY:-dev-only-key-change-me-0123456789abcdef}
+      Auth__AdminUsername: ${ADMIN_USERNAME:-admin}
+      Auth__AdminPassword: ${ADMIN_PASSWORD:-admin123}
+      Cors__Origins: ${CORS_ORIGINS:-http://localhost:3000}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      Ai__AnthropicModel: ${ANTHROPIC_MODEL:-claude-opus-5-5}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      Ai__OpenAiModel: ${OPENAI_MODEL:-gpt-4o-mini}
+      Alerts__WebhookUrl: ${ALERT_WEBHOOK_URL:-}
+      Alerts__Smtp__Host: ${SMTP_HOST:-}
+      Alerts__Smtp__Port: ${SMTP_PORT:-587}
+      Alerts__Smtp__Username: ${SMTP_USERNAME:-}
+      Alerts__Smtp__Password: ${SMTP_PASSWORD:-}
+      Alerts__Smtp__From: ${SMTP_FROM:-sitewatch@example.com}
+      Alerts__Smtp__To: ${ALERT_EMAIL_TO:-}
+    ports:
+      - "5080:8080"
+
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+      args:
+        # Called from the browser, so it must be reachable from the host
+        NEXT_PUBLIC_API_URL: ${PUBLIC_API_URL:-http://localhost:5080}
+        NEXT_PUBLIC_DEMO: "false"
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "3000:3000"
+
+volumes:
+  db-data:
