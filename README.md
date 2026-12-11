@@ -12,7 +12,7 @@ Uptime, velocidad, SSL, SEO y WordPress, con alertas, páginas de estado por cli
 ![Docker](https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
-[**Ver demo en vivo →**](https://sitewatch-demo.vercel.app) &nbsp;·&nbsp; [API](#endpoints-principales) &nbsp;·&nbsp; [Cómo correrlo](#cómo-correrlo)
+[**Ver demo en vivo →**](https://web-fawn-sigma-88.vercel.app) &nbsp;·&nbsp; [API](#endpoints-principales) &nbsp;·&nbsp; [Cómo correrlo](#cómo-correrlo)
 
 <img src="docs/screenshots/dashboard.png" alt="Dashboard de SiteWatch: KPIs, gráfico de tiempo de respuesta, barra de uptime de 90 días y lista de sitios" width="100%">
 
@@ -164,7 +164,7 @@ cd web
 NEXT_PUBLIC_DEMO=true npm run dev
 ```
 
-**Deploy en Vercel:** importá el repo, elegí `web` como *Root Directory* y agregá la variable `NEXT_PUBLIC_DEMO=true`. No hace falta backend.
+**Deploy en Vercel:** importá el repo y elegí `web` como *Root Directory*. Sin `NEXT_PUBLIC_API_URL` la app arranca sola en modo demo (sin login ni backend). Para conectarla a una API real, configurá `NEXT_PUBLIC_API_URL`.
 
 ### Variables de entorno
 
@@ -215,7 +215,7 @@ Opciones: `data-label`, `data-theme="light"`, `data-refresh="120"` y `data-demo=
 
 ```bash
 cd api && dotnet test      # 35 tests xUnit
-cd web && npm test         # 13 tests Vitest
+cd web && npm test         # 16 tests Vitest
 ```
 
 En CI corren los tests de backend y frontend, el lint, el typecheck y la build. Después se levanta el `docker compose` completo y se ejecuta un smoke test contra la API real.
