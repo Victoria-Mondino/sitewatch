@@ -12,7 +12,7 @@ Uptime, velocidad, SSL, SEO y WordPress, con alertas, páginas de estado por cli
 ![Docker](https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
-[**Ver demo en vivo →**](https://web-fawn-sigma-88.vercel.app) &nbsp;·&nbsp; [API](#endpoints-principales) &nbsp;·&nbsp; [Cómo correrlo](#cómo-correrlo)
+[**Ver demo en vivo →**](https://sitewatch-peach.vercel.app) &nbsp;·&nbsp; [API](#endpoints-principales) &nbsp;·&nbsp; [Cómo correrlo](#cómo-correrlo)
 
 <img src="docs/screenshots/dashboard.png" alt="Dashboard de SiteWatch: KPIs, gráfico de tiempo de respuesta, barra de uptime de 90 días y lista de sitios" width="100%">
 
