@@ -5,7 +5,7 @@
 **Monitoreo de sitios web para agencias y freelancers.**
 Uptime, velocidad, SSL, SEO y WordPress, con alertas, páginas de estado por cliente e informes escritos con IA.
 
-[![CI](https://github.com/TU-USUARIO/sitewatch/actions/workflows/ci.yml/badge.svg)](https://github.com/TU-USUARIO/sitewatch/actions/workflows/ci.yml)
+[![CI](https://github.com/Victoria-Mondino/sitewatch/actions/workflows/ci.yml/badge.svg)](https://github.com/Victoria-Mondino/sitewatch/actions/workflows/ci.yml)
 ![.NET 8](https://img.shields.io/badge/.NET-8-512BD4?logo=dotnet&logoColor=white)
 ![Next.js 14](https://img.shields.io/badge/Next.js-14-000000?logo=nextdotjs&logoColor=white)
 ![MySQL 8](https://img.shields.io/badge/MySQL-8-4479A1?logo=mysql&logoColor=white)
@@ -127,7 +127,7 @@ docker-compose.yml       db + api + web
 ### Con Docker (recomendado)
 
 ```bash
-git clone https://github.com/TU-USUARIO/sitewatch.git
+git clone https://github.com/Victoria-Mondino/sitewatch.git
 cd sitewatch
 cp .env.example .env        # opcional: todo tiene valores por defecto
 docker compose up --build
